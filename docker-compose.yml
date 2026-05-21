@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: app_produtos
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    networks:
+      - rede_produtos
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_produtos
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: produtos_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - rede_produtos
+
+volumes:
+  mysql_data:
+
+networks:
+  rede_produtos:
